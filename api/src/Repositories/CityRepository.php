@@ -15,6 +15,27 @@ class CityRepository
         private readonly MySQL $db,
     ) {}
 
+    /**
+     * Az összes város, régió név szerint rendezve.
+     *
+     * @return list<array{id: int, name: string, region: string}>
+     */
+    public function findAll(): array
+    {
+        $rows = $this->db->queryAssoc(
+            "SELECT id, name, region FROM weather.cities ORDER BY region ASC, name ASC, id ASC",
+        );
+
+        return array_map(
+            static fn(array $row): array => [
+                "id" => (int) $row["id"],
+                "name" => (string) $row["name"],
+                "region" => (string) $row["region"],
+            ],
+            $rows,
+        );
+    }
+
     public function exists(int $cityId): bool
     {
         $rows = $this->db->queryAssoc(
