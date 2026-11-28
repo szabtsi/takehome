@@ -22,5 +22,10 @@
         "phpstan/phpstan": "^1.11",
         "friendsofphp/php-cs-fixer": "^3.59",
         "phpunit/phpunit": "^10.5"
+    },
+    "config": {
+        "platform": {
+            "ext-iconv": "8.3"
+        }
     }
 }
