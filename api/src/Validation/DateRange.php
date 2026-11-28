@@ -15,7 +15,8 @@ final class DateRange
     private function __construct(
         public readonly DateTimeImmutable $from,
         public readonly DateTimeImmutable $to,
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, string|list<string>> $query

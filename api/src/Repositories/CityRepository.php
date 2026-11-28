@@ -13,7 +13,8 @@ class CityRepository
 {
     public function __construct(
         private readonly MySQL $db,
-    ) {}
+    ) {
+    }
 
     /**
      * Az összes város, régió név szerint rendezve.
@@ -27,7 +28,7 @@ class CityRepository
         );
 
         return array_map(
-            static fn(array $row): array => [
+            static fn (array $row): array => [
                 "id" => (int) $row["id"],
                 "name" => (string) $row["name"],
                 "region" => (string) $row["region"],

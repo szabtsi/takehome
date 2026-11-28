@@ -8,17 +8,17 @@ use ADS\TakeHome\Framework\MySQL;
 use ADS\TakeHome\Validation\DateRange;
 use DateTimeImmutable;
 
-
 // Időjárás adatok lekérdezéséért felelős repository osztály.
 class WeatherRepository
 {
     public function __construct(
         private readonly MySQL $db,
-    ) {}
+    ) {
+    }
 
     /**
      * Időjárás adatok lekérése egy adott város ID-ja és egy dátumtartomány alapján.
-     * 
+     *
      * @param int $cityId A város azonosítója.
      * @param DateRange $range A lekérdezendő dátumtartomány.
      *

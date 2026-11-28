@@ -14,7 +14,8 @@ final class Region
 {
     private function __construct(
         public readonly string $value,
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, string|list<string>> $query

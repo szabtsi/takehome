@@ -14,7 +14,8 @@ final class CityId
 {
     private function __construct(
         public readonly int $value,
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, string|list<string>> $query

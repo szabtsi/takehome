@@ -19,11 +19,12 @@ class WeatherController
     public function __construct(
         private readonly CityRepository $cityRepository,
         private readonly WeatherRepository $weatherRepository,
-    ) {}
+    ) {
+    }
 
     /**
      * GET /weather/city?cityId=1&fromDate=2023-01-01&toDate=2023-01-31
-     * 
+     *
      * Időjárás adatok lekérése egy adott város ID-ja és egy dátumtartomány alapján.
      *
      */
