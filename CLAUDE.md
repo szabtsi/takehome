@@ -5,7 +5,8 @@
   - Use only `api/src/Framework` for HTTP handling and database queries. Follow `ExampleController`.
   - Done means `docker compose up prod db` serves a working app on http://localhost:8300.
   - camelCase for variables, functions, parameters and fields; PascalCase for classes, types and React components.
-- Write new code comments, error messages and docs in English, even though the existing framework code is in Hungarian.
+- Write API response messages (the `{"error": ...}` texts) in Hungarian, matching the framework's existing messages.
+- Write new code comments and docs in English.
 
 ## Framework gotchas
 
