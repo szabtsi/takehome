@@ -22,5 +22,6 @@ $weatherController = new WeatherController(cityRepository: $cityRepository, weat
 $router->addRoute("GET", "/hello", $helloController->sayHello(...));
 $router->addRoute("GET", "/budapest", $helloController->getBudapestMaxTempCount(...));
 $router->addRoute("GET", "/weather/city", $weatherController->getCityWeather(...));
+$router->addRoute("GET", "/weather/region", $weatherController->getRegionWeather(...));
 
 $router->handleRequest();

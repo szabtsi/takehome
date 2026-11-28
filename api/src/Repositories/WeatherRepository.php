@@ -50,6 +50,44 @@ class WeatherRepository
         );
     }
 
+    /**
+     * Egy régió városainak napi szinten átlagolt időjárás adatai egy dátumtartományra.
+     *
+     * @param string $region A régió neve, ahogy a `cities.region` oszlopban szerepel.
+     * @param DateRange $range A lekérdezendő dátumtartomány.
+     *
+     * @return list<array<string, scalar|null>> Sorok `date`, `maxTemp`, `minTemp` és `precipitation` mezőkkel.
+     */
+    public function findByRegion(string $region, DateRange $range): array
+    {
+        return $this->db->queryAssoc(
+            "SELECT
+                DATE_FORMAT(STR_TO_DATE(mt.date, '%Y%m%d'), '%Y-%m-%d') AS `date`,
+                AVG(mt.max_temp) AS `maxTemp`,
+                AVG(mnt.min_temp) AS `minTemp`,
+                AVG(p.precipitation) AS `precipitation`
+            FROM
+                weather.cities c
+            JOIN
+                weather.maximum_temperatures mt ON mt.city_id = c.id
+            LEFT JOIN
+                weather.minimum_temperatures mnt ON mt.city_id = mnt.city_id AND mt.date = mnt.date
+            LEFT JOIN
+                weather.precipitation p ON mt.city_id = p.city_id AND mt.date = p.date
+            WHERE
+                c.region = :region AND mt.date BETWEEN :fromDate AND :toDate
+            GROUP BY
+                mt.date
+            ORDER BY
+                mt.date ASC",
+            [
+                ":region" => $region,
+                ":fromDate" => self::toStoredDate($range->from),
+                ":toDate" => self::toStoredDate($range->to),
+            ],
+        );
+    }
+
     private static function toStoredDate(DateTimeImmutable $date): int
     {
         return (int) $date->format("Ymd");

@@ -11,6 +11,7 @@ use ADS\TakeHome\Repositories\CityRepository;
 use ADS\TakeHome\Repositories\WeatherRepository;
 use ADS\TakeHome\Validation\CityId;
 use ADS\TakeHome\Validation\DateRange;
+use ADS\TakeHome\Validation\Region;
 use InvalidArgumentException;
 
 class WeatherController
@@ -36,5 +37,22 @@ class WeatherController
         }
 
         return new JsonHttpResponse($this->weatherRepository->findByCity($cityId->value, $range));
+    }
+
+    /**
+     * GET /weather/region?region=Dunántúl&fromDate=2023-01-01&toDate=2023-01-31
+     *
+     * Egy régió városainak átlagolt időjárás adatai egy dátumtartomány alapján.
+     */
+    public function getRegionWeather(HttpRequest $request): HttpResponseInterface
+    {
+        try {
+            $region = Region::fromQuery($request->query, $this->cityRepository);
+            $range = DateRange::fromQuery($request->query);
+        } catch (InvalidArgumentException $e) {
+            return new JsonHttpResponse(["error" => $e->getMessage()], 400);
+        }
+
+        return new JsonHttpResponse($this->weatherRepository->findByRegion($region->value, $range));
     }
 }
